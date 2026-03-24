@@ -1,0 +1,1202 @@
+/* ============================================================
+   CSS Zen Garden — v14
+   Style:      Dark Theme (Figma Design)
+   Typography: Playfair Display 900 + Inter
+   Palette:    Dark #0c0c10 / Violet #8b5cf6 / Orange #f97316 / Blue #3b82f6
+   Layout:     2-column grid, card-based, display:contents on all containers
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Tokens ────────────────────────────────────────────────── */
+:root {
+	--bg: #0c0c10;
+	--card: #141418;
+	--card-border: #43434d;
+	--badge-bg: #1c1c22;
+	--muted: #a1a1aa;
+	--body-color: #a1a1aa;
+	--heading: #ffffff;
+	--accent: #a78bfa;
+	--accent-hover: #c4b5fd;
+	--orange: #f97316;
+	--blue: #3b82f6;
+
+	--font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+	--font-sans: 'Inter', -apple-system, system-ui, 'Segoe UI', sans-serif;
+
+	--radius: 12px;
+	--card-pad: 32px;
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { margin: 0; padding: 0; }
+
+body {
+	font-family: var(--font-sans);
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.7;
+	color: var(--body-color);
+	background: var(--bg);
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+h1, h2, h3 {
+	font-family: var(--font-serif);
+	margin: 0;
+	color: var(--heading);
+}
+
+p { margin: 0 0 14px; }
+p:last-child { margin-bottom: 0; }
+abbr { border-bottom: none; text-decoration: none; }
+
+/* ── Links ─────────────────────────────────────────────────── */
+a:link, a:visited {
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: none;
+	transition: color 200ms ease;
+}
+a:hover, a:focus { color: var(--accent-hover); }
+a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+/* ── Layout Reset ──────────────────────────────────────────── */
+.page-wrapper, .intro, .sidebar, .supporting,
+.summary, .preamble, .explanation, .participation,
+.benefits, .requirements, header, footer, .wrapper,
+.design-selection, .design-archives, .zen-resources,
+.design-selection nav, .design-archives nav,
+.zen-resources ul, .design-selection ul, .design-archives ul {
+	float: none;
+	position: static;
+	background-image: none;
+}
+
+header h1, header h2,
+.sidebar h3.select, .sidebar h3.archives, .sidebar h3.resources {
+	background-image: none;
+	text-indent: 0;
+	white-space: normal;
+	overflow: visible;
+	width: auto;
+	height: auto;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes fadeInUp {
+	from { opacity: 0; transform: translateY(24px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
+
+@keyframes glowBreathe {
+	0%, 100% { opacity: 0.7; transform: translate(-50%, -55%) scale(1); }
+	25%      { opacity: 0.9;  transform: translate(-35%, -53%) scale(1.08); }
+	50%      { opacity: 1;    transform: translate(-50%, -55%) scale(1.15); }
+	75%      { opacity: 0.9;  transform: translate(-65%, -53%) scale(1.08); }
+}
+
+@keyframes heroReveal {
+	from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+	to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+
+@keyframes titleShimmer {
+	0%   { background-position: -100% 0; }
+	100% { background-position: 200% 0; }
+}
+
+@keyframes glowParallax {
+	from { top: 50%; }
+	to   { top: 35%; }
+}
+
+@keyframes summarySlideUp {
+	from { top: 0; }
+	to   { top: -64px; }
+}
+
+@keyframes pillActivate {
+	from {
+		background: transparent;
+		backdrop-filter: blur(0);
+		-webkit-backdrop-filter: blur(0);
+		padding: 0;
+		border-radius: 0;
+		border: 1px solid transparent;
+		box-shadow: none;
+	}
+	to {
+		background: rgba(12, 12, 16, 0.55);
+		backdrop-filter: blur(24px);
+		-webkit-backdrop-filter: blur(24px);
+		padding: 10px 28px;
+		border-radius: 9999px;
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		box-shadow:
+			0 4px 24px rgba(0, 0, 0, 0.3),
+			0 0 0 1px rgba(255, 255, 255, 0.04);
+	}
+}
+
+/* ============================================================
+   PAGE GRID
+   display:contents on ALL containers promotes every section
+   to a direct grid child, enabling 2-column layout + reorder.
+   ============================================================ */
+.page-wrapper {
+	display: grid;
+	grid-template-columns: 42fr 58fr;
+	gap: 24px;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 40px 48px;
+}
+
+/* Dissolve all containers */
+.intro      { display: contents; }
+.supporting { display: contents; }
+.sidebar    { display: contents; }
+.sidebar .wrapper { display: contents; }
+.sidebar::before { display: none; }
+
+/* ── Order + Column assignments ────────────────────────────── */
+header             { order: 1; grid-column: 1 / -1; }
+.summary           { order: 2; grid-column: 1 / -1; }
+/* Zone A: About */
+.preamble          { order: 3; grid-column: 1; }
+.explanation       { order: 3; grid-column: 2; }
+/* Zone B: Get Involved — benefits as intro banner, participation below */
+.benefits          { order: 4; grid-column: 1 / -1; }
+.participation     { order: 5; grid-column: 1 / -1; }
+/* Zone C: Guidelines */
+.requirements      { order: 6; grid-column: 1 / -1; }
+.design-selection  { order: 7; grid-column: 1 / -1; margin-top: 8px; }
+.design-archives   { order: 8; grid-column: 1 / -1; }
+.zen-resources     { order: 9; grid-column: 1 / -1; margin-top: 8px; }
+footer             { order: 10; grid-column: 1 / -1; }
+
+/* ============================================================
+   HERO (header) — Full-viewport cinematic
+   Only title + subtitle visible. Nothing else.
+   ============================================================ */
+header[role="banner"] {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	position: relative;
+	padding: 0 32px 18vh;
+	overflow: hidden;
+}
+
+/* ── Tight purple glow behind text ────────────────────────── */
+header::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -55%);
+	width: 800px;
+	height: 450px;
+	background: radial-gradient(
+		ellipse at center,
+		rgba(139, 92, 246, 0.25) 0%,
+		rgba(139, 92, 246, 0.12) 30%,
+		rgba(139, 92, 246, 0.04) 55%,
+		transparent 75%
+	);
+	pointer-events: none;
+	z-index: 0;
+	animation: glowBreathe 8s ease-in-out infinite;
+}
+
+/* Card container removed */
+header::after { display: none; }
+
+/* ── Subtitle ABOVE title (use order to flip) ─────────────── */
+header h2 {
+	font-family: var(--font-sans);
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--accent);
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	margin-bottom: 16px;
+	line-height: 1;
+	position: relative;
+	z-index: 1;
+	order: -1;
+	animation: heroReveal 800ms ease-out 200ms backwards;
+}
+
+header h2 abbr {
+	color: var(--accent);
+	font-weight: 800;
+}
+
+/* ── Title — large metallic gradient ──────────────────────── */
+header h1 {
+	font-family: var(--font-serif);
+	font-size: clamp(4rem, 11vw, 7rem);
+	font-weight: 900;
+	letter-spacing: -0.03em;
+	line-height: 0.9;
+	margin-bottom: 12px;
+	position: relative;
+	z-index: 1;
+	background: linear-gradient(
+		105deg,
+		rgba(180,180,190,0.7) 0%,
+		rgba(200,200,210,0.8) 30%,
+		rgba(210,200,220,0.85) 48%,
+		rgba(190,175,210,0.75) 52%,
+		rgba(200,200,210,0.8) 70%,
+		rgba(180,180,190,0.7) 100%
+	);
+	background-size: 400% 100%;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	animation:
+		heroReveal 1000ms ease-out 500ms backwards,
+		titleShimmer 16s ease-in-out 2.5s infinite;
+}
+
+/* ============================================================
+   SUMMARY — subtext + CTAs inside the hero viewport
+   Massive negative margin pulls it flush under the title.
+   ============================================================ */
+.summary {
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	padding: 0;
+	margin-top: calc(-50vh + 20px);
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	text-align: center;
+	max-width: 560px;
+	justify-self: center;
+}
+
+/* Subtext — comfortable spacing under title */
+.summary p:first-child {
+	display: block;
+	font-family: var(--font-sans);
+	font-size: 15px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.7;
+	color: #9a9aa5;
+	margin: 0 0 24px;
+	padding: 0;
+	border-left: none;
+	animation: heroReveal 800ms ease-out 900ms backwards;
+}
+
+/* Download text — show full sentence naturally */
+.summary p:last-child {
+	font-size: 14px;
+	line-height: 1.6;
+	color: #8a8a95;
+	text-align: center;
+	margin-bottom: 0;
+	animation: heroReveal 700ms ease-out 1100ms backwards;
+}
+
+.summary p:last-child a:link,
+.summary p:last-child a:visited {
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: none;
+	transition: color 200ms ease;
+}
+.summary p:last-child a:hover,
+.summary p:last-child a:focus {
+	color: var(--accent-hover);
+}
+.summary p:last-child a::before,
+.summary p:last-child a::after { display: none; }
+
+/* ── Scroll-driven animations ────────────────────────────── */
+@supports (animation-timeline: scroll()) {
+	/* Glow parallax — drifts up as hero scrolls away */
+	header::before {
+		animation:
+			glowBreathe 8s ease-in-out infinite,
+			glowParallax linear both;
+		animation-timeline: auto, scroll();
+		animation-range: normal, 0vh 100vh;
+	}
+
+	/* Sticky glassmorphism CTA bar */
+	.summary {
+		animation: summarySlideUp linear both;
+		animation-timeline: scroll();
+		animation-range: 60vh 95vh;
+	}
+
+	.summary p:last-child {
+		display: inline-block;
+		animation:
+			heroReveal 700ms ease-out 1100ms backwards,
+			pillActivate linear both;
+		animation-timeline: auto, scroll();
+		animation-range: normal, 60vh 95vh;
+	}
+}
+
+/* ============================================================
+   CONTENT ZONES — 3 consolidated zones instead of 5 boxes
+   Zone A: Preamble + Explanation (About)
+   Zone B: Benefits + Participation (Get Involved)
+   Zone C: Requirements (Guidelines)
+   ============================================================ */
+
+/* ── Shared card base ─────────────────────────────────────── */
+.preamble,
+.explanation,
+.participation,
+.benefits,
+.requirements {
+	background: var(--card);
+	border: 1px solid var(--card-border);
+	padding: var(--card-pad);
+	position: relative;
+	overflow: visible;
+}
+
+/* ── Editorial sections: Preamble + Explanation (open, no card) ── */
+.preamble,
+.explanation {
+	background: transparent;
+	border: none;
+	border-radius: var(--radius);
+	padding: 28px 12px 24px;
+	border-top: 1px solid rgba(255, 255, 255, 0.06);
+	transition: transform 300ms var(--ease-out), background 300ms ease, box-shadow 300ms ease;
+}
+.preamble:hover,
+.explanation:hover {
+	transform: scale(1.015);
+	background: rgba(255, 255, 255, 0.02);
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+/* Preamble: narrower column */
+.preamble {
+	padding-right: 8px;
+}
+/* Explanation: wider column, visually more dominant */
+.explanation {
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 32px 12px 24px 8px;
+}
+
+/* ── Supporting: Benefits as slim takeaway band ────────────── */
+.benefits {
+	border-radius: var(--radius);
+	background: rgba(139, 92, 246, 0.04);
+	border: 1px solid rgba(139, 92, 246, 0.1);
+	border-left: 3px solid var(--accent);
+	text-align: left;
+	padding: 16px 24px;
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	flex-wrap: wrap;
+	transition: transform 300ms var(--ease-out), background 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+}
+.benefits:hover {
+	transform: scale(1.015);
+	background: rgba(139, 92, 246, 0.08);
+	border-color: rgba(139, 92, 246, 0.2);
+	box-shadow:
+		0 4px 24px rgba(139, 92, 246, 0.1),
+		0 0 40px rgba(139, 92, 246, 0.04);
+}
+.participation {
+	border-radius: var(--radius);
+	margin-top: 0;
+	padding: 40px;
+	border-color: var(--card-border);
+	transition: transform 300ms var(--ease-out), box-shadow 300ms ease, border-color 300ms ease;
+}
+.participation:hover {
+	transform: scale(1.02);
+	border-color: rgba(59, 32, 105, 0.6);
+	box-shadow:
+		0 8px 40px rgba(59, 32, 105, 0.25),
+		0 0 60px rgba(59, 32, 105, 0.1),
+		0 0 0 1px rgba(59, 32, 105, 0.15);
+}
+
+/* ── Primary: Requirements full-width ────────────────────── */
+.requirements {
+	border-radius: var(--radius);
+	padding: 40px;
+	column-count: 2;
+	column-gap: 48px;
+	transition: transform 300ms var(--ease-out), box-shadow 300ms ease, border-color 300ms ease;
+}
+.requirements:hover {
+	transform: scale(1.015);
+	border-color: rgba(45, 24, 84, 0.6);
+	box-shadow:
+		0 8px 40px rgba(45, 24, 84, 0.2),
+		0 0 60px rgba(45, 24, 84, 0.08),
+		0 0 0 1px rgba(45, 24, 84, 0.12);
+}
+
+/* Zone labels hidden */
+.preamble::before,
+.explanation::before,
+.participation::before,
+.benefits::before,
+.requirements::before { display: none; }
+
+/* ── Accent lines (::after) — top of each zone ──────────── */
+.preamble::after,
+.explanation::after,
+.benefits::after,
+.participation::after,
+.requirements::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	width: auto;
+}
+/* Editorial sections: use the border-top on the element itself, no ::after needed */
+.preamble::after    { display: none; }
+.explanation::after { display: none; }
+/* Benefits: no top accent (has tinted bg instead) */
+.benefits::after    { display: none; }
+/* Primary: Participation — dark purple accent */
+.participation::after { background: #3b2069; border-radius: 2px; height: 3px; }
+/* Primary: Requirements — deeper/cooler purple accent */
+.requirements::after { background: #2d1854; border-radius: 2px; height: 3px; }
+
+/* ── Headings ─────────────────────────────────────────────── */
+
+/* Preamble heading — understated but sharper */
+.preamble h3 {
+	font-family: var(--font-sans);
+	font-size: 0.7rem;
+	font-weight: 700;
+	color: #8a8a95;
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+	margin-bottom: 14px;
+	line-height: 1.3;
+}
+
+/* Explanation heading — more dominant, readable */
+.explanation h3 {
+	font-family: var(--font-serif);
+	font-size: 1.1rem;
+	font-weight: 800;
+	color: #d4d4d8;
+	text-transform: none;
+	letter-spacing: 0;
+	margin-bottom: 16px;
+	line-height: 1.35;
+}
+
+/* Primary: Participation heading — commanding */
+.participation h3 {
+	font-family: var(--font-serif);
+	font-size: 1.5rem;
+	font-weight: 900;
+	color: var(--heading);
+	margin-bottom: 20px;
+	line-height: 1.3;
+	column-span: all;
+}
+
+/* Primary: Requirements heading — authoritative but calmer */
+.requirements h3 {
+	font-family: var(--font-serif);
+	font-size: 1.3rem;
+	font-weight: 900;
+	color: var(--heading);
+	margin-bottom: 18px;
+	line-height: 1.3;
+	column-span: all;
+}
+
+/* ── Editorial paragraphs ────────────────────────────────── */
+.preamble p {
+	font-size: 13px;
+	line-height: 1.75;
+	color: #9a9aa5;
+	margin-bottom: 14px;
+	text-wrap: pretty;
+}
+.preamble p:first-of-type {
+	font-size: 13.5px;
+	color: #9a9aa5;
+	margin-bottom: 16px;
+}
+.preamble p:last-child { margin-bottom: 0; }
+
+/* Explanation: more dominant — brighter, slightly larger */
+.explanation p {
+	text-wrap: pretty;
+	font-size: 14px;
+	line-height: 1.8;
+	color: #a1a1aa;
+	margin-bottom: 16px;
+}
+.explanation p:last-child { margin-bottom: 0; }
+
+/* ── Primary: Participation paragraphs with internal hierarchy */
+.participation p {
+	font-size: 14px;
+	line-height: 1.8;
+	color: var(--body-color);
+	margin-bottom: 14px;
+}
+.participation p:first-of-type {
+	font-size: 16px;
+	color: #d4d4d8;
+	line-height: 1.7;
+	margin-bottom: 20px;
+}
+.participation p:last-child { margin-bottom: 0; }
+
+/* Benefits: functional takeaway — no decorative typography */
+.benefits p {
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-style: normal;
+	line-height: 1.7;
+	color: #a1a1aa;
+	margin-bottom: 0;
+}
+.benefits h3 {
+	font-size: 0.7rem;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	color: var(--accent);
+	font-family: var(--font-sans);
+	font-weight: 700;
+	margin-bottom: 0;
+	white-space: nowrap;
+}
+
+/* Requirements: primary but calmer — reference material */
+.requirements p:first-of-type {
+	font-size: 14px;
+	line-height: 1.75;
+	color: #a1a1aa;
+	margin-bottom: 14px;
+}
+.requirements p:nth-of-type(n+2) {
+	font-size: 13px;
+	line-height: 1.75;
+	color: #9a9aa5;
+	margin-bottom: 12px;
+}
+.requirements p:last-child { margin-bottom: 0; }
+
+/* ── Content links ────────────────────────────────────────── */
+.preamble a:link, .preamble a:visited,
+.explanation a:link, .explanation a:visited {
+	color: #9a9aa5;
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-color: rgba(154, 154, 165, 0.4);
+	position: relative;
+}
+.participation a:link, .participation a:visited {
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: none;
+	position: relative;
+}
+.benefits a:link, .benefits a:visited,
+.requirements a:link, .requirements a:visited {
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: none;
+	position: relative;
+}
+
+/* ── Staggered zone entrance ──────────────────────────────── */
+.preamble      { animation: fadeInUp 500ms var(--ease-out) 300ms backwards; }
+.explanation   { animation: fadeInUp 500ms var(--ease-out) 300ms backwards; }
+.benefits      { animation: fadeInUp 500ms var(--ease-out) 450ms backwards; }
+.participation { animation: fadeInUp 500ms var(--ease-out) 550ms backwards; }
+.requirements  { animation: fadeInUp 500ms var(--ease-out) 650ms backwards; }
+
+/* ── Attribution line inside requirements ──────────────────── */
+.requirements p[role="contentinfo"] {
+	font-size: 12px;
+	color: #8a8a95;
+	margin-top: 8px;
+	padding-top: 12px;
+	border-top: 1px solid var(--card-border);
+	column-span: all;
+}
+
+/* ============================================================
+   DESIGN SELECTION
+   ============================================================ */
+.design-selection {
+	padding: 0;
+	animation: fadeInUp 600ms var(--ease-out) 700ms backwards;
+}
+
+/* "Select a Design" heading */
+.sidebar h3.select {
+	font-family: var(--font-sans);
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--heading);
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	margin: 0 0 4px;
+}
+
+/* CURATION label removed */
+.sidebar h3.select::before {
+	display: none;
+}
+
+.sidebar h3.select::after {
+	content: 'Same HTML, different CSS \2014 community designs';
+	display: block;
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--muted);
+	letter-spacing: normal;
+	text-transform: none;
+	margin-top: 8px;
+	margin-bottom: 28px;
+}
+
+/* ── 4-column design grid (4+4 rows) ─────────────────────── */
+.design-selection nav ul {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.design-selection nav li {
+	font-size: 0;
+	line-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 20px;
+	background: var(--card);
+	border: 1px solid var(--card-border);
+	border-radius: var(--radius);
+	cursor: pointer;
+	position: relative;
+	transition: border-color 300ms ease, background 300ms ease, box-shadow 300ms ease, transform 300ms var(--ease-out);
+	animation: fadeInUp 400ms var(--ease-out) backwards;
+}
+
+.design-selection nav li:nth-child(1) { animation-delay: 0.75s; }
+.design-selection nav li:nth-child(2) { animation-delay: 0.8s; }
+.design-selection nav li:nth-child(3) { animation-delay: 0.85s; }
+.design-selection nav li:nth-child(4) { animation-delay: 0.9s; }
+.design-selection nav li:nth-child(5) { animation-delay: 0.95s; }
+.design-selection nav li:nth-child(6) { animation-delay: 1s; }
+.design-selection nav li:nth-child(7) { animation-delay: 1.05s; }
+.design-selection nav li:nth-child(8) { animation-delay: 1.1s; }
+
+/* Card focus — keyboard accessibility */
+.design-selection nav li:focus-within {
+	border-color: var(--accent);
+	background: #1a1a22;
+	box-shadow:
+		0 8px 28px rgba(139, 92, 246, 0.2),
+		0 0 40px rgba(139, 92, 246, 0.08),
+		inset 0 1px 0 rgba(139, 92, 246, 0.1);
+	z-index: 2;
+}
+
+/* Card hover — whole card is the target, scale up */
+.design-selection nav li:hover {
+	border-color: var(--accent);
+	background: #1a1a22;
+	transform: scale(1.04);
+	box-shadow:
+		0 8px 28px rgba(139, 92, 246, 0.2),
+		0 0 40px rgba(139, 92, 246, 0.08),
+		inset 0 1px 0 rgba(139, 92, 246, 0.1);
+	z-index: 2;
+}
+.design-selection nav li:hover .design-name {
+	color: var(--accent);
+}
+
+.design-selection a.design-name {
+	font-family: var(--font-serif);
+	font-weight: 700;
+	font-size: 15px;
+	line-height: 1.3;
+	color: var(--heading);
+	transition: color 200ms ease;
+	pointer-events: none;
+}
+.design-selection a.design-name::after { display: none; }
+
+.design-selection a.designer-name {
+	font-family: var(--font-sans);
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 1.3;
+	color: var(--muted);
+	pointer-events: none;
+}
+.design-selection a.designer-name::after { display: none; }
+
+/* ============================================================
+   ARCHIVES + RESOURCES (side by side)
+   ============================================================ */
+
+/* ── Archives — bottom-right CTAs below design grid ──────── */
+.design-archives {
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	padding: 0;
+	display: flex;
+	justify-content: flex-end;
+	animation: fadeInUp 500ms var(--ease-out) 1.1s backwards;
+}
+
+/* Hide "Archives:" heading */
+.sidebar h3.archives {
+	font-size: 0;
+	line-height: 0;
+	margin: 0;
+	height: 0;
+	overflow: hidden;
+}
+.sidebar h3.archives::before { display: none; }
+
+.design-archives nav ul {
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.design-archives nav li {
+	background: none;
+	padding: 0;
+	margin: 0;
+	line-height: normal;
+	font-size: 14px;
+	border-bottom: none;
+}
+
+/* Secondary CTA: Next Designs — outline pill */
+.design-archives nav li.next a {
+	display: inline-flex;
+	align-items: center;
+	font-family: var(--font-sans);
+	font-weight: 600;
+	font-size: 11px;
+	text-decoration: none;
+	color: #a1a1aa;
+	padding: 6px 16px;
+	border: 1px solid rgba(139, 92, 246, 0.2);
+	border-radius: 9999px;
+	transition: all 300ms ease;
+	letter-spacing: 0.01em;
+}
+.design-archives nav li.next a::after { display: none; }
+.design-archives nav li.next a:hover,
+.design-archives nav li.next a:focus {
+	color: #d4d4d8;
+	border-color: rgba(139, 92, 246, 0.4);
+	background: rgba(139, 92, 246, 0.06);
+	transform: translateY(-1px);
+}
+
+/* Primary CTA: View All Designs — filled pill, dark blend */
+.design-archives nav li.viewall a {
+	display: inline-flex;
+	align-items: center;
+	font-family: var(--font-sans);
+	font-weight: 600;
+	font-size: 11px;
+	text-decoration: none;
+	color: #d4d4d8;
+	background: rgba(139, 92, 246, 0.12);
+	padding: 6px 16px;
+	border: 1px solid rgba(139, 92, 246, 0.25);
+	border-radius: 9999px;
+	transition: all 300ms ease;
+	letter-spacing: 0.01em;
+}
+.design-archives nav li.viewall a::after { display: none; }
+.design-archives nav li.viewall a:hover,
+.design-archives nav li.viewall a:focus {
+	color: #fff;
+	background: rgba(139, 92, 246, 0.2);
+	border-color: rgba(139, 92, 246, 0.4);
+	box-shadow: 0 0 16px rgba(139, 92, 246, 0.12);
+	transform: translateY(-1px);
+}
+
+.design-archives nav li a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.design-archives .indicator { display: none; }
+
+/* ── Resources ─────────────────────────────────────────────── */
+.zen-resources {
+	background: rgba(20, 20, 24, 0.5);
+	border: 1px solid rgba(67, 67, 77, 0.5);
+	border-radius: var(--radius);
+	padding: 24px var(--card-pad);
+	animation: fadeInUp 500ms var(--ease-out) 1.15s backwards;
+}
+
+.sidebar h3.resources {
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 800;
+	color: var(--heading);
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	margin: 0 0 16px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.sidebar h3.resources::before {
+	content: '';
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+.zen-resources ul {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zen-resources li {
+	background: none;
+	padding: 12px 16px;
+	margin: 0;
+	line-height: normal;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: var(--radius);
+	position: relative;
+	transition: transform 300ms var(--ease-out), background 300ms ease, box-shadow 300ms ease, padding 300ms ease;
+	cursor: pointer;
+}
+
+.zen-resources li:last-child { border-bottom: none; }
+
+/* Plain arrow on the right, tilted top-right */
+.zen-resources li::after {
+	content: '\2197';
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	transform: translateY(-50%) translateX(-6px);
+	font-size: 20px;
+	color: var(--accent);
+	opacity: 0;
+	transition: opacity 250ms ease, transform 300ms var(--ease-out);
+}
+
+/* Focus: keyboard accessibility for resource items */
+.zen-resources li:focus-within {
+	background: rgba(139, 92, 246, 0.06);
+	box-shadow: 0 0 0 2px var(--accent);
+	border-radius: var(--radius);
+	border-bottom-color: transparent;
+}
+.zen-resources li:focus-within::after {
+	opacity: 1;
+	transform: translateY(-50%) translateX(0);
+}
+
+/* Hover: scale up, arrow appears, text gets vibrant */
+.zen-resources li:hover {
+	transform: scale(1.03);
+	background: rgba(139, 92, 246, 0.06);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+	border-bottom-color: transparent;
+	padding: 14px 16px;
+	z-index: 1;
+}
+.zen-resources li:hover::after {
+	opacity: 1;
+	transform: translateY(-50%) translateX(0);
+}
+
+.zen-resources li a:link,
+.zen-resources li a:visited {
+	font-family: var(--font-sans);
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--body-color);
+	text-decoration: none;
+	transition: color 250ms ease, font-size 250ms ease, font-weight 250ms ease;
+}
+
+/* Hover: bigger, brighter, bolder text */
+.zen-resources li:hover a:link,
+.zen-resources li:hover a:visited {
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+}
+.zen-resources li a::after { display: none; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+	padding: 24px 0 0;
+	display: flex;
+	gap: 24px;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	border-top: 1px solid var(--card-border);
+	animation: fadeIn 400ms var(--ease-out) 1.2s backwards;
+}
+
+footer a:link, footer a:visited {
+	font-family: var(--font-sans);
+	font-size: 11px;
+	font-weight: 600;
+	color: #8a8a95;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: color 200ms ease;
+	padding: 8px 4px;
+}
+footer a:hover, footer a:focus { color: var(--accent); }
+footer a::after { display: none; }
+
+/* Highlight CSS link */
+footer a.zen-validate-css { color: var(--accent); }
+
+/* ============================================================
+   DECORATIVE
+   ============================================================ */
+.extra1 {
+	display: none;
+}
+.extra2, .extra3, .extra4, .extra5, .extra6 { display: none; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* ── Tablet (<=900px) ──────────────────────────────────────── */
+@media (max-width: 900px) {
+	.page-wrapper {
+		padding: 0 24px 40px;
+		gap: 20px;
+		max-width: 100%;
+	}
+
+	header[role="banner"] { padding: 0 24px; }
+	header h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); }
+
+	.summary { margin-top: calc(-50vh + 70px); }
+
+	.preamble, .explanation {
+		padding: 16px 8px;
+	}
+	.participation, .requirements {
+		padding: 32px;
+	}
+	.benefits {
+		padding: 16px 24px;
+	}
+
+	.requirements { column-gap: 28px; }
+
+	.design-selection nav ul {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 12px;
+	}
+
+	.zen-resources {
+		padding: 20px 24px;
+	}
+}
+
+/* ── Mobile (<=600px) ──────────────────────────────────────── */
+@media (max-width: 600px) {
+	.page-wrapper {
+		grid-template-columns: 1fr;
+		padding: 0 16px 32px;
+		gap: 16px;
+	}
+
+	/* All items go full-width on mobile */
+	header, .summary, .preamble, .explanation,
+	.participation, .benefits, .requirements,
+	.design-selection, .design-archives, .zen-resources,
+	footer {
+		grid-column: 1 / -1;
+	}
+
+	header[role="banner"] { padding: 0 16px; }
+	header h1 { font-size: clamp(2.2rem, 8vw, 2.8rem); }
+	header::before { width: min(350px, 100vw); height: 250px; }
+
+	.summary { margin-top: calc(-50vh + 80px); max-width: 100%; padding: 0 16px; position: relative; top: auto; }
+	.summary p:first-child { font-size: 14px; }
+
+	/* Secondary: no card, just small padding */
+	.preamble, .explanation {
+		padding: 12px 16px;
+	}
+
+	/* Primary: card sections */
+	.participation, .requirements {
+		padding: 24px;
+		column-count: 1;
+	}
+
+	/* Supporting: slim banner */
+	.benefits {
+		padding: 16px 20px;
+	}
+
+	.design-selection nav ul {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 10px;
+	}
+
+	.design-archives {
+		justify-content: center;
+	}
+	.design-archives nav ul {
+		flex-wrap: wrap;
+		gap: 8px;
+		justify-content: center;
+	}
+	.zen-resources {
+		padding: 16px 20px;
+	}
+
+	footer {
+		flex-direction: column;
+		gap: 12px;
+	}
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+	body { background: #fff; color: #222; font-size: 11pt; }
+
+	.page-wrapper {
+		grid-template-columns: 1fr;
+		max-width: 100%;
+		padding: 0;
+		gap: 16px;
+	}
+
+	header, .summary, .preamble, .explanation,
+	.participation, .benefits, .requirements,
+	.design-selection, .design-archives, .zen-resources,
+	footer {
+		grid-column: 1 / -1;
+	}
+
+	.preamble, .explanation, .participation,
+	.benefits, .requirements, .summary,
+	.design-archives, .zen-resources {
+		background: #fff;
+		border: 1px solid #ddd;
+	}
+
+	.preamble::before, .explanation::before,
+	.participation::before, .benefits::before,
+	.requirements::before { display: none; }
+
+	.preamble::after, .explanation::after,
+	.participation::after, .benefits::after,
+	.requirements::after { display: none; }
+
+	header h1, header h2, h3 { color: #000; }
+	p, li, a { color: #333; }
+
+	a:link, a:visited { color: #333; text-decoration: underline; }
+	a[href^="http"]::after {
+		content: " (" attr(href) ")";
+		font-size: 9pt; color: #666;
+	}
+
+	.summary p:first-child { border-left-color: #999; color: #333; }
+	.summary p:last-child { font-size: 11pt; }
+	.summary p:last-child a { font-size: 10pt; }
+
+	.design-selection nav ul { grid-template-columns: 1fr 1fr; gap: 8px; }
+	.design-selection nav li { font-size: 10pt; border-color: #ddd; background: #fff; }
+
+	footer { border-top: 1px solid #ccc; }
+	.extra1 { display: none; }
+}
